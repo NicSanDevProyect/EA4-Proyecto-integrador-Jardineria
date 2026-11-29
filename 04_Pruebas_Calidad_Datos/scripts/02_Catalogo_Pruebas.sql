@@ -3,7 +3,7 @@
 -- Script 02: Catálogo de pruebas de calidad de datos
 -- Base de datos: calidad_jardineria
 -- ---------------------------------------------------------------------
--- 63 pruebas agrupadas en 9 dimensiones de calidad y aplicadas a las
+-- 64 pruebas agrupadas en 9 dimensiones de calidad y aplicadas a las
 -- tres capas del proyecto: origen (jardineria), staging (staging) y
 -- data mart (dm_jardineria).
 --
@@ -19,6 +19,7 @@
 --  * Severidad Crítica/Alta -> FALLA; Media/Baja -> ADVERTENCIA.
 -- =====================================================================
 
+SET NAMES utf8mb4 COLLATE utf8mb4_spanish_ci;   -- colación común para comparar textos de las tres bases
 USE calidad_jardineria;
 
 -- Carga idempotente: si la prueba ya existe se actualiza (no se duplica
@@ -389,6 +390,17 @@ VALUES
     FROM calidad_jardineria.v_hechos_ventas_corregido
    WHERE precio_unitario > precio_lista AND tipo_precio <> "Recargo"',
  0, 0, 'Baja', 'COR-07: clasificación tipo_precio (Lista / Descuento / Recargo)'),
+
+('DQ-N13', 413, 4, 'Data mart', 'dm_jardineria.hechos_ventas',
+ 'Precio cobrado atípico: menos del 50 % o más del 150 % del precio de lista (posible error de registro)', 'REGISTROS',
+ 'SELECT "hechos_ventas", id_detalle_pedido_origen, CONCAT("Pedido ", id_pedido, ": cobrado ", precio_unitario, " vs. lista ", precio_lista, " (", ROUND(100 * precio_unitario / precio_lista), " %)")
+    FROM dm_jardineria.hechos_ventas
+   WHERE precio_unitario < 0.5 * precio_lista OR precio_unitario > 1.5 * precio_lista',
+ 'SELECT "v_hechos_ventas_corregido", id_detalle_pedido_origen, "Precio atípico sin marca o incluido en el margen"
+    FROM calidad_jardineria.v_hechos_ventas_corregido
+   WHERE (precio_unitario < 0.5 * precio_lista OR precio_unitario > 1.5 * precio_lista)
+     AND (precio_atipico = 0 OR incluir_en_margen = 1)',
+ 0, 0, 'Alta', 'COR-09: marca precio_atipico y exclusión del análisis de margen hasta verificar el precio'),
 
 -- =====================================================================
 -- 5. EXACTITUD (medidas calculadas)
