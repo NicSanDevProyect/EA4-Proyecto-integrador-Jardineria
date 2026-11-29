@@ -1,0 +1,78 @@
++--------------+-----------------+---------------------+---------------------+----------------------------+---------+------+--------------+--------+
+| id_ejecucion | fase            | fecha_inicio        | fecha_fin           | usuario                    | pruebas | ok   | advertencias | fallas |
++--------------+-----------------+---------------------+---------------------+----------------------------+---------+------+--------------+--------+
+|            2 | POST_CORRECCION | 2026-11-29 16:44:20 | 2026-11-29 16:44:20 | analista_calidad@localhost |      64 |   64 |            0 |      0 |
++--------------+-----------------+---------------------+---------------------+----------------------------+---------+------+--------------+--------+
++-----------------+--------------+---------+------+--------------+--------+---------------+
+| fase            | id_ejecucion | pruebas | ok   | advertencias | fallas | porcentaje_ok |
++-----------------+--------------+---------+------+--------------+--------+---------------+
+| DIAGNOSTICO     |            1 |      64 |   46 |           10 |      8 |          71.9 |
+| POST_CORRECCION |            2 |      64 |   64 |            0 |      0 |         100.0 |
++-----------------+--------------+---------+------+--------------+--------+---------------+
++--------+----------------------------------------------------------------------------------------------------------+-----------+-----------------+-----------------+-------------------+-------------------+---------------------------------------------------------------------------------------------+
+| codigo | descripcion                                                                                              | severidad | hallazgos_antes | resultado_antes | hallazgos_despues | resultado_despues | tratamiento                                                                                 |
++--------+----------------------------------------------------------------------------------------------------------+-----------+-----------------+-----------------+-------------------+-------------------+---------------------------------------------------------------------------------------------+
+| DQ-C01 | Pedidos sin líneas de detalle (no aparecen en la tabla de hechos)                                        | Alta      |           13.00 | FALLA           |              0.00 | OK                | COR-04: v_pedido_calidad incluye los pedidos sin detalle con 0 líneas                       |
+| DQ-C02 | Productos con precio de proveedor (costo) no informado: 0 o NULL                                         | Alta      |           10.00 | FALLA           |              0.00 | OK                | COR-01: costo 0 se trata como desconocido (NULL) y el margen no se calcula                  |
+| DQ-C03 | Productos sin dimensiones informadas                                                                     | Baja      |           62.00 | ADVERTENCIA     |              0.00 | OK                | EA3: el valor vacío se reemplaza por "No informado"                                         |
+| DQ-U01 | Líneas de pedido duplicadas (mismo pedido, producto, cantidad, precio y línea)                           | Alta      |            1.00 | FALLA           |              0.00 | OK                | EA3: la repetición se excluye del data mart y se registra en etl_rechazo                    |
+| DQ-U02 | Número de línea repetido dentro de un pedido con productos distintos                                     | Media     |           17.00 | ADVERTENCIA     |              0.00 | OK                | COR-02: renumeración consecutiva de las líneas de cada pedido                               |
+| DQ-U03 | Posibles clientes duplicados (mismo nombre, teléfono y ciudad)                                           | Media     |            1.00 | ADVERTENCIA     |              0.00 | OK                | EA3: id_cliente_consolidado_origen apunta al cliente original                               |
+| DQ-V08 | Teléfonos de cliente que no cumplen la longitud del país                                                 | Media     |            4.00 | ADVERTENCIA     |              0.00 | OK                | COR-05: el teléfono se marca como "Requiere verificación" (no se inventan dígitos)          |
+| DQ-V10 | Textos con caracteres mal codificados (mojibake)                                                         | Baja      |            3.00 | ADVERTENCIA     |              0.00 | OK                | EA3: limpieza de codificación con ref_codificacion                                          |
+| DQ-N01 | Fecha esperada anterior a la fecha del pedido                                                            | Alta      |            4.00 | FALLA           |              0.00 | OK                | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N02 | Fecha de entrega anterior a la fecha del pedido                                                          | Alta      |            3.00 | FALLA           |              0.00 | OK                | COR-03: la fecha de entrega imposible se anula (NULL) y el pedido se marca para revisión    |
+| DQ-N03 | Pedido entregado sin fecha de entrega                                                                    | Alta      |            3.00 | FALLA           |              0.00 | OK                | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N04 | Pedido pendiente con fecha de entrega registrada                                                         | Media     |            9.00 | ADVERTENCIA     |              0.00 | OK                | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N05 | Pedido rechazado con fecha de entrega registrada                                                         | Media     |            7.00 | ADVERTENCIA     |              0.00 | OK                | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N06 | Líneas vendidas por debajo del costo (margen negativo)                                                   | Media     |            8.00 | ADVERTENCIA     |              0.00 | OK                | COR-08: alerta venta_bajo_costo para el seguimiento comercial                               |
+| DQ-N08 | Clientes con pedidos pendientes por encima de su límite de crédito                                       | Media     |            1.00 | ADVERTENCIA     |              0.00 | OK                | COR-06: alerta excede_credito en la vista de cartera                                        |
+| DQ-N09 | Clientes que pagaron más de lo comprado en pedidos no rechazados                                         | Alta      |            7.00 | FALLA           |              0.00 | OK                | COR-06: vista de cartera que concilia ventas y pagos por cliente                            |
+| DQ-N12 | Precio cobrado superior al precio de lista (recargo)                                                     | Baja      |           16.00 | ADVERTENCIA     |              0.00 | OK                | COR-07: clasificación tipo_precio (Lista / Descuento / Recargo)                             |
+| DQ-N13 | Precio cobrado atípico: menos del 50 % o más del 150 % del precio de lista (posible error de registro)   | Alta      |            7.00 | FALLA           |              0.00 | OK                | COR-09: marca precio_atipico y exclusión del análisis de margen hasta verificar el precio   |
++--------+----------------------------------------------------------------------------------------------------------+-----------+-----------------+-----------------+-------------------+-------------------+---------------------------------------------------------------------------------------------+
++------------------------+----------+------------+---------+
+| dimension              | ok_antes | ok_despues | pruebas |
++------------------------+----------+------------+---------+
+| Completitud            |        4 |          7 |       7 |
+| Unicidad               |        5 |          8 |       8 |
+| Validez                |        9 |         11 |      11 |
+| Consistencia           |        3 |         13 |      13 |
+| Exactitud              |        7 |          7 |       7 |
+| Integridad referencial |        4 |          4 |       4 |
+| Conciliación           |        7 |          7 |       7 |
+| Oportunidad            |        3 |          3 |       3 |
+| Originalidad           |        4 |          4 |       4 |
++------------------------+----------+------------+---------+
++---------------+--------+----------------------------------+
+| esquema       | tablas | tablas_identicas_a_la_linea_base |
++---------------+--------+----------------------------------+
+| dm_jardineria |      7 |                                7 |
+| jardineria    |      8 |                                8 |
+| staging       |     26 |                               26 |
++---------------+--------+----------------------------------+
++-----------------------------------------------------+-----------+----------+------------+--------+
+| version                                             | importe   | margen   | margen_pct | lineas |
++-----------------------------------------------------+-----------+----------+------------+--------+
+| Data mart original                                  | 217038.00 |    22.00 |       0.01 |    317 |
+| Capa corregida (costo conocido y precio verificado) | 212081.00 | 42368.00 |      19.98 |    282 |
++-----------------------------------------------------+-----------+----------+------------+--------+
++-----------+----------------------+-----------------+---------------------+-------------------+
+| estado    | pedidos_en_data_mart | pedidos_totales | pedidos_sin_detalle | pedidos_a_revisar |
++-----------+----------------------+-----------------+---------------------+-------------------+
+| Entregado |                   55 |              61 |                   6 |                11 |
+| Pendiente |                   25 |              30 |                   5 |                15 |
+| Rechazado |                   22 |              24 |                   2 |                 9 |
++-----------+----------------------+-----------------+---------------------+-------------------+
++-------------------+-------------------------+----------------+---------------+-----------------+--------------+-----------+---------------------------+----------------+
+| id_cliente_origen | nombre_cliente          | limite_credito | total_vendido | total_pendiente | total_pagado | saldo     | situacion                 | excede_credito |
++-------------------+-------------------------+----------------+---------------+-----------------+--------------+-----------+---------------------------+----------------+
+|                 4 | Tendo Garden            |      600000.00 |       3100.00 |         1532.00 |     81849.00 | -78749.00 | Saldo a favor del cliente |              0 |
+|                 5 | Lasas S.A.              |      154310.00 |      11304.00 |         2624.00 |     23794.00 | -12490.00 | Saldo a favor del cliente |              0 |
+|                26 | Jardinerías Matías SL   |      100500.00 |       7281.00 |          789.00 |     18846.00 | -11565.00 | Saldo a favor del cliente |              0 |
+|                15 | Flores Marivi           |        1500.00 |       1400.00 |            0.00 |     12081.00 | -10681.00 | Saldo a favor del cliente |              0 |
+|                28 | Top Campo               |        5500.00 |       4610.00 |            0.00 |      8489.00 |  -3879.00 | Saldo a favor del cliente |              0 |
+|                 3 | Gerudo Valley           |       12000.00 |       9486.00 |         4775.00 |     10926.00 |  -1440.00 | Saldo a favor del cliente |              0 |
+|                23 | Vivero Humanes          |        7430.00 |         31.00 |           22.00 |       272.00 |   -241.00 | Saldo a favor del cliente |              0 |
+|                 1 | GoldFish Garden         |        3000.00 |       6850.00 |         5000.00 |      4000.00 |   2850.00 | Saldo pendiente de pago   |              1 |
++-------------------+-------------------------+----------------+---------------+-----------------+--------------+-----------+---------------------------+----------------+
