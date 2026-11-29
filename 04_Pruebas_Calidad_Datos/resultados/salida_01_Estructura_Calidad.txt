@@ -1,0 +1,11 @@
++---------------+----------------------------------------------------------------+
+| tabla         | descripcion                                                    |
++---------------+----------------------------------------------------------------+
+| dq_correccion | Valores corregidos en la capa de vistas, con su valor original |
+| dq_dimension  | Dimensiones de calidad de datos evaluadas                      |
+| dq_ejecucion  | Cada ejecución del conjunto de pruebas                         |
+| dq_hallazgo   | Registros concretos que incumplen cada prueba                  |
+| dq_huella     | Huella de las tablas originales para demostrar que no cambian  |
+| dq_prueba     | Catálogo de pruebas de calidad de datos                        |
+| dq_resultado  | Resultado de cada prueba por ejecución                         |
++---------------+----------------------------------------------------------------+

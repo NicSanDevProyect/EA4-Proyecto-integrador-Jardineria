@@ -1,0 +1,241 @@
++--------------+-------------+---------------------+---------------------+----------------------------+---------+------+--------------+--------+
+| id_ejecucion | fase        | fecha_inicio        | fecha_fin           | usuario                    | pruebas | ok   | advertencias | fallas |
++--------------+-------------+---------------------+---------------------+----------------------------+---------+------+--------------+--------+
+|            1 | DIAGNOSTICO | 2026-11-29 16:44:19 | 2026-11-29 16:44:19 | analista_calidad@localhost |      64 |   46 |           10 |      8 |
++--------------+-------------+---------------------+---------------------+----------------------------+---------+------+--------------+--------+
++--------+------------------------+-----------+----------------------------------------------------------------------------------------------------------+-----------+----------+----------+-------------+
+| codigo | dimension              | capa      | descripcion                                                                                              | severidad | esperado | obtenido | resultado   |
++--------+------------------------+-----------+----------------------------------------------------------------------------------------------------------+-----------+----------+----------+-------------+
+| DQ-C01 | Completitud            | Origen    | Pedidos sin líneas de detalle (no aparecen en la tabla de hechos)                                        | Alta      |     0.00 |    13.00 | FALLA       |
+| DQ-C02 | Completitud            | Origen    | Productos con precio de proveedor (costo) no informado: 0 o NULL                                         | Alta      |     0.00 |    10.00 | FALLA       |
+| DQ-C03 | Completitud            | Origen    | Productos sin dimensiones informadas                                                                     | Baja      |     0.00 |    62.00 | ADVERTENCIA |
+| DQ-C04 | Completitud            | Origen    | Clientes sin representante de ventas asignado                                                            | Alta      |     0.00 |     0.00 | OK          |
+| DQ-C05 | Completitud            | Data mart | Días faltantes en el calendario de dim_tiempo                                                            | Media     |     0.00 |     0.00 | OK          |
+| DQ-C06 | Completitud            | Data mart | Fechas de pedido sin día correspondiente en dim_tiempo                                                   | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-C07 | Completitud            | Data mart | Atributos obligatorios nulos o vacíos en las dimensiones                                                 | Alta      |     0.00 |     0.00 | OK          |
+| DQ-U01 | Unicidad               | Origen    | Líneas de pedido duplicadas (mismo pedido, producto, cantidad, precio y línea)                           | Alta      |     0.00 |     1.00 | FALLA       |
+| DQ-U02 | Unicidad               | Origen    | Número de línea repetido dentro de un pedido con productos distintos                                     | Media     |     0.00 |    17.00 | ADVERTENCIA |
+| DQ-U03 | Unicidad               | Origen    | Posibles clientes duplicados (mismo nombre, teléfono y ciudad)                                           | Media     |     0.00 |     1.00 | ADVERTENCIA |
+| DQ-U04 | Unicidad               | Origen    | Códigos de producto repetidos                                                                            | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-U05 | Unicidad               | Origen    | Identificadores de transacción de pago repetidos                                                         | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-U06 | Unicidad               | Origen    | Correos electrónicos de empleado repetidos                                                               | Media     |     0.00 |     0.00 | OK          |
+| DQ-U07 | Unicidad               | Data mart | Líneas de origen cargadas más de una vez en la tabla de hechos                                           | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-U08 | Unicidad               | Data mart | Claves de negocio repetidas en las dimensiones                                                           | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-V01 | Validez                | Origen    | Cantidades o precios unitarios no positivos                                                              | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-V02 | Validez                | Origen    | Precio de venta no positivo o existencias negativas                                                      | Alta      |     0.00 |     0.00 | OK          |
+| DQ-V03 | Validez                | Origen    | Estado de pedido fuera del dominio (Entregado, Pendiente, Rechazado)                                     | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-V04 | Validez                | Origen    | Forma de pago fuera del dominio (PayPal, Transferencia, Cheque)                                          | Media     |     0.00 |     0.00 | OK          |
+| DQ-V05 | Validez                | Origen    | Correo electrónico de empleado con formato inválido                                                      | Media     |     0.00 |     0.00 | OK          |
+| DQ-V06 | Validez                | Origen    | Fechas fuera del rango válido (antes de 2000 o posteriores a la fecha actual)                            | Alta      |     0.00 |     0.00 | OK          |
+| DQ-V07 | Validez                | Origen    | Límite de crédito nulo o negativo                                                                        | Media     |     0.00 |     0.00 | OK          |
+| DQ-V08 | Validez                | Data mart | Teléfonos de cliente que no cumplen la longitud del país                                                 | Media     |     0.00 |     4.00 | ADVERTENCIA |
+| DQ-V09 | Validez                | Staging   | Países sin estandarizar (no existen en el catálogo ref_pais)                                             | Alta      |     0.00 |     0.00 | OK          |
+| DQ-V10 | Validez                | Origen    | Textos con caracteres mal codificados (mojibake)                                                         | Baja      |     0.00 |     3.00 | ADVERTENCIA |
+| DQ-V11 | Validez                | Data mart | Medidas de la tabla de hechos fuera de rango                                                             | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-N01 | Consistencia           | Origen    | Fecha esperada anterior a la fecha del pedido                                                            | Alta      |     0.00 |     4.00 | FALLA       |
+| DQ-N02 | Consistencia           | Origen    | Fecha de entrega anterior a la fecha del pedido                                                          | Alta      |     0.00 |     3.00 | FALLA       |
+| DQ-N03 | Consistencia           | Origen    | Pedido entregado sin fecha de entrega                                                                    | Alta      |     0.00 |     3.00 | FALLA       |
+| DQ-N04 | Consistencia           | Origen    | Pedido pendiente con fecha de entrega registrada                                                         | Media     |     0.00 |     9.00 | ADVERTENCIA |
+| DQ-N05 | Consistencia           | Origen    | Pedido rechazado con fecha de entrega registrada                                                         | Media     |     0.00 |     7.00 | ADVERTENCIA |
+| DQ-N06 | Consistencia           | Data mart | Líneas vendidas por debajo del costo (margen negativo)                                                   | Media     |     0.00 |     8.00 | ADVERTENCIA |
+| DQ-N07 | Consistencia           | Origen    | Costo del proveedor mayor que el precio de venta de catálogo                                             | Alta      |     0.00 |     0.00 | OK          |
+| DQ-N08 | Consistencia           | Origen    | Clientes con pedidos pendientes por encima de su límite de crédito                                       | Media     |     0.00 |     1.00 | ADVERTENCIA |
+| DQ-N09 | Consistencia           | Origen    | Clientes que pagaron más de lo comprado en pedidos no rechazados                                         | Alta      |     0.00 |     7.00 | FALLA       |
+| DQ-N10 | Consistencia           | Origen    | Pagos de clientes que no tienen pedidos                                                                  | Alta      |     0.00 |     0.00 | OK          |
+| DQ-N11 | Consistencia           | Origen    | Jerarquía de empleados inválida (jefe de sí mismo o más de un director)                                  | Alta      |     0.00 |     0.00 | OK          |
+| DQ-N12 | Consistencia           | Data mart | Precio cobrado superior al precio de lista (recargo)                                                     | Baja      |     0.00 |    16.00 | ADVERTENCIA |
+| DQ-N13 | Consistencia           | Data mart | Precio cobrado atípico: menos del 50 % o más del 150 % del precio de lista (posible error de registro)   | Alta      |     0.00 |     7.00 | FALLA       |
+| DQ-E01 | Exactitud              | Data mart | Importe de venta distinto de cantidad x precio unitario                                                  | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-E02 | Exactitud              | Data mart | Margen bruto distinto de importe - costo                                                                 | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-E03 | Exactitud              | Data mart | Costo total distinto de cantidad x precio de proveedor                                                   | Alta      |     0.00 |     0.00 | OK          |
+| DQ-E04 | Exactitud              | Data mart | Descuento distinto de cantidad x (precio de lista - precio cobrado)                                      | Alta      |     0.00 |     0.00 | OK          |
+| DQ-E05 | Exactitud              | Data mart | Días de entrega distintos de la diferencia entre fechas                                                  | Media     |     0.00 |     0.00 | OK          |
+| DQ-E06 | Exactitud              | Data mart | Margen unitario o porcentual mal calculado en dim_producto                                               | Media     |     0.00 |     0.00 | OK          |
+| DQ-E07 | Exactitud              | Data mart | Indicador de entrega a tiempo incoherente con las fechas                                                 | Media     |     0.00 |     0.00 | OK          |
+| DQ-I01 | Integridad referencial | Data mart | Hechos sin dimensión asociada (las seis dimensiones, incluida dim_estado_pedido)                         | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-I02 | Integridad referencial | Staging   | Registros huérfanos entre las tablas de staging                                                          | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-I03 | Integridad referencial | Origen    | Registros huérfanos en la base de datos origen                                                           | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-I04 | Integridad referencial | Data mart | Líneas de staging que no llegaron a hechos ni quedaron registradas como rechazo                          | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-R01 | Conciliación           | Staging   | Diferencia de filas entre origen y staging (suma de las 8 tablas)                                        | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-R02 | Conciliación           | Data mart | Líneas de origen - (hechos + rechazadas) en la última ejecución del ETL                                  | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-R03 | Conciliación           | Data mart | Unidades de origen - (unidades en hechos + unidades rechazadas)                                          | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-R04 | Conciliación           | Data mart | Importe de origen - (importe en hechos + importe rechazado)                                              | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-R05 | Conciliación           | Staging   | Total pagado: diferencia entre origen y staging                                                          | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-R06 | Conciliación           | Data mart | Registros de dimensiones: diferencia entre origen y data mart (productos, clientes, empleados, oficinas) | Alta      |     0.00 |     0.00 | OK          |
+| DQ-R07 | Conciliación           | Data mart | Pedidos con detalle en el origen - pedidos distintos en hechos                                           | Alta      |     0.00 |     0.00 | OK          |
+| DQ-T01 | Oportunidad            | Staging   | La última ejecución del proceso ETL terminó en estado OK (1 = sí)                                        | Alta      |     1.00 |     1.00 | OK          |
+| DQ-T02 | Oportunidad            | Staging   | Validaciones con falla en la última ejecución del ETL                                                    | Alta      |     0.00 |     0.00 | OK          |
+| DQ-T03 | Oportunidad            | Data mart | Hechos cargados por una ejecución distinta de la última (datos desactualizados)                          | Media     |     0.00 |     0.00 | OK          |
+| DQ-O01 | Originalidad           | Todas     | Tablas originales que cambiaron durante la ejecución de las pruebas (huella INICIO vs. FIN)              | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-O02 | Originalidad           | Todas     | Tablas originales distintas de la línea base (primera ejecución de las pruebas)                          | Crítica   |     0.00 |     0.00 | OK          |
+| DQ-O03 | Originalidad           | Todas     | Objetos de calidad (dq_ / v_) creados fuera del esquema calidad_jardineria                               | Media     |     0.00 |     0.00 | OK          |
+| DQ-O04 | Originalidad           | Todas     | Permisos de escritura del usuario de pruebas sobre las bases originales                                  | Crítica   |     0.00 |     0.00 | OK          |
++--------+------------------------+-----------+----------------------------------------------------------------------------------------------------------+-----------+----------+----------+-------------+
++------------------------+---------+------+--------------+--------+---------------+
+| dimension              | pruebas | ok   | advertencias | fallas | porcentaje_ok |
++------------------------+---------+------+--------------+--------+---------------+
+| Completitud            |       7 |    4 |            1 |      2 |          57.1 |
+| Unicidad               |       8 |    5 |            2 |      1 |          62.5 |
+| Validez                |      11 |    9 |            2 |      0 |          81.8 |
+| Consistencia           |      13 |    3 |            5 |      5 |          23.1 |
+| Exactitud              |       7 |    7 |            0 |      0 |         100.0 |
+| Integridad referencial |       4 |    4 |            0 |      0 |         100.0 |
+| Conciliación           |       7 |    7 |            0 |      0 |         100.0 |
+| Oportunidad            |       3 |    3 |            0 |      0 |         100.0 |
+| Originalidad           |       4 |    4 |            0 |      0 |         100.0 |
++------------------------+---------+------+--------------+--------+---------------+
++-----------+---------+------+---------------+
+| capa      | pruebas | ok   | con_hallazgos |
++-----------+---------+------+---------------+
+| Origen    |      29 |   15 |            14 |
+| Staging   |       6 |    6 |             0 |
+| Data mart |      25 |   21 |             4 |
+| Todas     |       4 |    4 |             0 |
++-----------+---------+------+---------------+
++--------+----------------------------------------------------------------------------------------------------------+-----------+-----------+-------------+---------------------------------------------------------------------------------------------+
+| codigo | descripcion                                                                                              | severidad | registros | resultado   | tratamiento                                                                                 |
++--------+----------------------------------------------------------------------------------------------------------+-----------+-----------+-------------+---------------------------------------------------------------------------------------------+
+| DQ-C01 | Pedidos sin líneas de detalle (no aparecen en la tabla de hechos)                                        | Alta      |     13.00 | FALLA       | COR-04: v_pedido_calidad incluye los pedidos sin detalle con 0 líneas                       |
+| DQ-C02 | Productos con precio de proveedor (costo) no informado: 0 o NULL                                         | Alta      |     10.00 | FALLA       | COR-01: costo 0 se trata como desconocido (NULL) y el margen no se calcula                  |
+| DQ-U01 | Líneas de pedido duplicadas (mismo pedido, producto, cantidad, precio y línea)                           | Alta      |      1.00 | FALLA       | EA3: la repetición se excluye del data mart y se registra en etl_rechazo                    |
+| DQ-N01 | Fecha esperada anterior a la fecha del pedido                                                            | Alta      |      4.00 | FALLA       | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N02 | Fecha de entrega anterior a la fecha del pedido                                                          | Alta      |      3.00 | FALLA       | COR-03: la fecha de entrega imposible se anula (NULL) y el pedido se marca para revisión    |
+| DQ-N03 | Pedido entregado sin fecha de entrega                                                                    | Alta      |      3.00 | FALLA       | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N09 | Clientes que pagaron más de lo comprado en pedidos no rechazados                                         | Alta      |      7.00 | FALLA       | COR-06: vista de cartera que concilia ventas y pagos por cliente                            |
+| DQ-N13 | Precio cobrado atípico: menos del 50 % o más del 150 % del precio de lista (posible error de registro)   | Alta      |      7.00 | FALLA       | COR-09: marca precio_atipico y exclusión del análisis de margen hasta verificar el precio   |
+| DQ-U02 | Número de línea repetido dentro de un pedido con productos distintos                                     | Media     |     17.00 | ADVERTENCIA | COR-02: renumeración consecutiva de las líneas de cada pedido                               |
+| DQ-U03 | Posibles clientes duplicados (mismo nombre, teléfono y ciudad)                                           | Media     |      1.00 | ADVERTENCIA | EA3: id_cliente_consolidado_origen apunta al cliente original                               |
+| DQ-V08 | Teléfonos de cliente que no cumplen la longitud del país                                                 | Media     |      4.00 | ADVERTENCIA | COR-05: el teléfono se marca como "Requiere verificación" (no se inventan dígitos)          |
+| DQ-N04 | Pedido pendiente con fecha de entrega registrada                                                         | Media     |      9.00 | ADVERTENCIA | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N05 | Pedido rechazado con fecha de entrega registrada                                                         | Media     |      7.00 | ADVERTENCIA | COR-03: el pedido se marca para revisión                                                    |
+| DQ-N06 | Líneas vendidas por debajo del costo (margen negativo)                                                   | Media     |      8.00 | ADVERTENCIA | COR-08: alerta venta_bajo_costo para el seguimiento comercial                               |
+| DQ-N08 | Clientes con pedidos pendientes por encima de su límite de crédito                                       | Media     |      1.00 | ADVERTENCIA | COR-06: alerta excede_credito en la vista de cartera                                        |
+| DQ-C03 | Productos sin dimensiones informadas                                                                     | Baja      |     62.00 | ADVERTENCIA | EA3: el valor vacío se reemplaza por "No informado"                                         |
+| DQ-V10 | Textos con caracteres mal codificados (mojibake)                                                         | Baja      |      3.00 | ADVERTENCIA | EA3: limpieza de codificación con ref_codificacion                                          |
+| DQ-N12 | Precio cobrado superior al precio de lista (recargo)                                                     | Baja      |     16.00 | ADVERTENCIA | COR-07: clasificación tipo_precio (Lista / Descuento / Recargo)                             |
++--------+----------------------------------------------------------------------------------------------------------+-----------+-----------+-------------+---------------------------------------------------------------------------------------------+
++--------+----------------+-------------+---------------------------------------------------------------------+
+| codigo | tabla_afectada | id_registro | descripcion                                                         |
++--------+----------------+-------------+---------------------------------------------------------------------+
+| DQ-C01 | pedido         | 5           | Pedido Entregado del 2008-11-09 sin líneas de detalle               |
+| DQ-C01 | pedido         | 6           | Pedido Entregado del 2008-12-22 sin líneas de detalle               |
+| DQ-C01 | pedido         | 7           | Pedido Pendiente del 2009-01-15 sin líneas de detalle               |
+| DQ-C01 | pedido         | 69          | Pedido Pendiente del 2009-01-03 sin líneas de detalle               |
+| DQ-C01 | pedido         | 70          | Pedido Entregado del 2008-12-15 sin líneas de detalle               |
+| DQ-C01 | pedido         | 71          | Pedido Entregado del 2009-01-12 sin líneas de detalle               |
+| DQ-C01 | pedido         | 72          | Pedido Pendiente del 2009-01-25 sin líneas de detalle               |
+| DQ-C01 | pedido         | 73          | Pedido Rechazado del 2009-01-18 sin líneas de detalle               |
+| DQ-C01 | pedido         | 84          | Pedido Entregado del 2008-10-08 sin líneas de detalle               |
+| DQ-C01 | pedido         | 85          | Pedido Pendiente del 2009-01-08 sin líneas de detalle               |
+| DQ-C01 | pedido         | 86          | Pedido Pendiente del 2009-02-15 sin líneas de detalle               |
+| DQ-C01 | pedido         | 87          | Pedido Entregado del 2009-01-10 sin líneas de detalle               |
+| DQ-C01 | pedido         | 88          | Pedido Rechazado del 2009-03-07 sin líneas de detalle               |
+| DQ-C02 | producto       | 5           | AR-001 - Ajedrea: precio_proveedor = 0.00                           |
+| DQ-C02 | producto       | 6           | AR-002 - Lavándula Dentata: precio_proveedor = 0.00                 |
+| DQ-C02 | producto       | 7           | AR-003 - Mejorana: precio_proveedor = 0.00                          |
+| DQ-C02 | producto       | 8           | AR-004 - Melissa : precio_proveedor = 0.00                          |
+| DQ-C02 | producto       | 9           | AR-005 - Mentha Sativa: precio_proveedor = 0.00                     |
+| DQ-C02 | producto       | 10          | AR-006 - Petrosilium Hortense (Peregil): precio_proveedor = 0.00    |
+| DQ-C02 | producto       | 11          | AR-007 - Salvia Mix: precio_proveedor = 0.00                        |
+| DQ-C02 | producto       | 12          | AR-008 - Thymus Citriodra (Tomillo limón): precio_proveedor = 0.00  |
+| DQ-C02 | producto       | 13          | AR-009 - Thymus Vulgaris: precio_proveedor = 0.00                   |
+| DQ-C02 | producto       | 14          | AR-010 - Santolina Chamaecyparys: precio_proveedor = 0.00           |
+| DQ-N01 | pedido         | 42          | Pedido 2009-04-01, esperada 2009-03-04                              |
+| DQ-N01 | pedido         | 43          | Pedido 2009-04-03, esperada 2009-03-04                              |
+| DQ-N01 | pedido         | 44          | Pedido 2009-04-15, esperada 2009-03-17                              |
+| DQ-N01 | pedido         | 77          | Pedido 2009-02-07, esperada 2008-02-17                              |
+| DQ-N02 | pedido         | 42          | Pedido 2009-04-01, entrega 2009-03-07                               |
+| DQ-N02 | pedido         | 43          | Pedido 2009-04-03, entrega 2009-03-05                               |
+| DQ-N02 | pedido         | 44          | Pedido 2009-04-15, entrega 2009-03-17                               |
+| DQ-N03 | pedido         | 24          | Estado Entregado sin fecha de entrega                               |
+| DQ-N03 | pedido         | 64          | Estado Entregado sin fecha de entrega                               |
+| DQ-N03 | pedido         | 75          | Estado Entregado sin fecha de entrega                               |
+| DQ-N04 | pedido         | 36          | Pendiente con entrega el 2009-03-09                                 |
+| DQ-N04 | pedido         | 40          | Pendiente con entrega el 2009-03-28                                 |
+| DQ-N04 | pedido         | 41          | Pendiente con entrega el 2009-03-30                                 |
+| DQ-N04 | pedido         | 90          | Pendiente con entrega el 2009-01-24                                 |
+| DQ-N04 | pedido         | 93          | Pendiente con entrega el 2009-05-20                                 |
+| DQ-N04 | pedido         | 99          | Pendiente con entrega el 2009-05-07                                 |
+| DQ-N04 | pedido         | 102         | Pendiente con entrega el 2009-02-27                                 |
+| DQ-N04 | pedido         | 110         | Pendiente con entrega el 2009-01-24                                 |
+| DQ-N04 | pedido         | 113         | Pendiente con entrega el 2009-05-20                                 |
+| DQ-N05 | pedido         | 18          | Rechazado con entrega el 2009-01-09                                 |
+| DQ-N05 | pedido         | 26          | Rechazado con entrega el 2008-09-01                                 |
+| DQ-N05 | pedido         | 28          | Rechazado con entrega el 2008-10-04                                 |
+| DQ-N05 | pedido         | 37          | Rechazado con entrega el 2009-03-13                                 |
+| DQ-N05 | pedido         | 43          | Rechazado con entrega el 2009-03-05                                 |
+| DQ-N05 | pedido         | 100         | Rechazado con entrega el 2009-01-09                                 |
+| DQ-N05 | pedido         | 115         | Rechazado con entrega el 2008-12-29                                 |
+| DQ-N06 | hechos_ventas  | 2           | Pedido 1: margen -40.00                                             |
+| DQ-N06 | hechos_ventas  | 26          | Pedido 4: margen -210.00                                            |
+| DQ-N06 | hechos_ventas  | 38          | Pedido 11: margen -28880.00                                         |
+| DQ-N06 | hechos_ventas  | 187         | Pedido 57: margen -96.00                                            |
+| DQ-N06 | hechos_ventas  | 194         | Pedido 74: margen -15162.00                                         |
+| DQ-N06 | hechos_ventas  | 201         | Pedido 76: margen -560.00                                           |
+| DQ-N06 | hechos_ventas  | 228         | Pedido 92: margen -24.00                                            |
+| DQ-N06 | hechos_ventas  | 255         | Pedido 100: margen -640.00                                          |
+| DQ-N08 | cliente        | 1           | GoldFish Garden: pendiente 5000.00 > límite 3000.00                 |
+| DQ-N09 | cliente        | 3           | Gerudo Valley: pagado 10926.00 > comprado 9486.00                   |
+| DQ-N09 | cliente        | 4           | Tendo Garden: pagado 81849.00 > comprado 3100.00                    |
+| DQ-N09 | cliente        | 5           | Lasas S.A.: pagado 23794.00 > comprado 11304.00                     |
+| DQ-N09 | cliente        | 15          | Flores Marivi: pagado 12081.00 > comprado 1400.00                   |
+| DQ-N09 | cliente        | 23          | Vivero Humanes: pagado 272.00 > comprado 31.00                      |
+| DQ-N09 | cliente        | 26          | Jardinerías Matías SL: pagado 18846.00 > comprado 7281.00           |
+| DQ-N09 | cliente        | 28          | Top Campo: pagado 8489.00 > comprado 4610.00                        |
+| DQ-N12 | hechos_ventas  | 9           | Cobrado 5.00 > lista 4.00                                           |
+| DQ-N12 | hechos_ventas  | 17          | Cobrado 65.00 > lista 64.00                                         |
+| DQ-N12 | hechos_ventas  | 21          | Cobrado 9.00 > lista 8.00                                           |
+| DQ-N12 | hechos_ventas  | 74          | Cobrado 15.00 > lista 12.00                                         |
+| DQ-N12 | hechos_ventas  | 77          | Cobrado 20.00 > lista 19.00                                         |
+| DQ-N12 | hechos_ventas  | 79          | Cobrado 30.00 > lista 29.00                                         |
+| DQ-N12 | hechos_ventas  | 93          | Cobrado 111.00 > lista 110.00                                       |
+| DQ-N12 | hechos_ventas  | 101         | Cobrado 2.00 > lista 1.00                                           |
+| DQ-N12 | hechos_ventas  | 102         | Cobrado 20.00 > lista 18.00                                         |
+| DQ-N12 | hechos_ventas  | 105         | Cobrado 15.00 > lista 14.00                                         |
+| DQ-N12 | hechos_ventas  | 106         | Cobrado 15.00 > lista 12.00                                         |
+| DQ-N12 | hechos_ventas  | 107         | Cobrado 100.00 > lista 98.00                                        |
+| DQ-N12 | hechos_ventas  | 125         | Cobrado 12.00 > lista 10.00                                         |
+| DQ-N12 | hechos_ventas  | 162         | Cobrado 7.00 > lista 6.00                                           |
+| DQ-N12 | hechos_ventas  | 178         | Cobrado 115.00 > lista 110.00                                       |
+| DQ-N12 | hechos_ventas  | 188         | Cobrado 18.00 > lista 6.00                                          |
+| DQ-N13 | hechos_ventas  | 38          | Pedido 11: cobrado 8.00 vs. lista 462.00 (2 %)                      |
+| DQ-N13 | hechos_ventas  | 101         | Pedido 31: cobrado 2.00 vs. lista 1.00 (200 %)                      |
+| DQ-N13 | hechos_ventas  | 187         | Pedido 57: cobrado 9.00 vs. lista 32.00 (28 %)                      |
+| DQ-N13 | hechos_ventas  | 188         | Pedido 58: cobrado 18.00 vs. lista 6.00 (300 %)                     |
+| DQ-N13 | hechos_ventas  | 194         | Pedido 74: cobrado 8.00 vs. lista 462.00 (2 %)                      |
+| DQ-N13 | hechos_ventas  | 201         | Pedido 76: cobrado 9.00 vs. lista 32.00 (28 %)                      |
+| DQ-N13 | hechos_ventas  | 255         | Pedido 100: cobrado 9.00 vs. lista 32.00 (28 %)                     |
+| DQ-U01 | detalle_pedido | 317         | Repite la línea 1 del pedido 101 (producto 87)                      |
+| DQ-U02 | detalle_pedido | 33          | Pedido 9: la línea 2 se repite con el producto 89                   |
+| DQ-U02 | detalle_pedido | 150         | Pedido 48: la línea 1 se repite con el producto 258                 |
+| DQ-U02 | detalle_pedido | 151         | Pedido 48: la línea 2 se repite con el producto 260                 |
+| DQ-U02 | detalle_pedido | 291         | Pedido 110: la línea 1 se repite con el producto 8                  |
+| DQ-U02 | detalle_pedido | 292         | Pedido 110: la línea 2 se repite con el producto 174                |
+| DQ-U02 | detalle_pedido | 307         | Pedido 114: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 308         | Pedido 115: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 309         | Pedido 108: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 310         | Pedido 109: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 311         | Pedido 110: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 312         | Pedido 101: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 313         | Pedido 103: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 314         | Pedido 104: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 315         | Pedido 105: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 316         | Pedido 102: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 317         | Pedido 101: la línea 1 se repite con el producto 87                 |
+| DQ-U02 | detalle_pedido | 318         | Pedido 100: la línea 1 se repite con el producto 87                 |
+| DQ-U03 | cliente        | 11          | Lasas S.A.: coincide con un cliente anterior                        |
+| DQ-V08 | dim_cliente    | 4           | Tendo Garden: +1 55591233210 (Estados Unidos)                       |
+| DQ-V08 | dim_cliente    | 7           | Club Golf Puerta del hierro: +34 62456810 (España)                  |
+| DQ-V08 | dim_cliente    | 31          | France Telecom: +33 5120578961 (Francia)                            |
+| DQ-V08 | dim_cliente    | 35          | The Magic Garden: +44 926523468 (Reino Unido)                       |
+| DQ-V10 | producto       | 32          | Texto mal codificado: Rosal bajo 1Âª -En maceta-inicio brotación    |
+| DQ-V10 | producto       | 168         | Texto mal codificado: Wisteria Sinensis INJERTADAS DECÃ“            |
+| DQ-V10 | cliente        | 31          | Texto mal codificado: france telecom                                |
++--------+----------------+-------------+---------------------------------------------------------------------+
++---------------+--------+-------+--------------------+
+| esquema       | tablas | filas | tablas_sin_cambios |
++---------------+--------+-------+--------------------+
+| dm_jardineria |      7 |  2133 |                  7 |
+| jardineria    |      8 |   816 |                  8 |
+| staging       |     26 |  3139 |                 26 |
++---------------+--------+-------+--------------------+

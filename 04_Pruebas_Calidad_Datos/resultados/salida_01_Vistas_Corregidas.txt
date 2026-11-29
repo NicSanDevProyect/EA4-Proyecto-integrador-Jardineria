@@ -1,0 +1,10 @@
++---------------------------+
+| vista                     |
++---------------------------+
+| v_cartera_cliente         |
+| v_dim_cliente_corregido   |
+| v_dim_producto_corregido  |
+| v_hechos_ventas_corregido |
+| v_pedido_calidad          |
+| v_resumen_pedidos_estado  |
++---------------------------+
