@@ -1,0 +1,8 @@
+# Normalización de fin de línea y archivos binarios
+* text=auto
+*.sql text eol=crlf
+*.md  text eol=lf
+*.mmd text eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
