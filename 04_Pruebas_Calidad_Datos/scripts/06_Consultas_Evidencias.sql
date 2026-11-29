@@ -12,7 +12,7 @@ SET @id_diag = (SELECT MIN(id_ejecucion) FROM dq_ejecucion WHERE fase = 'DIAGNOS
 SET @id_post = (SELECT MAX(id_ejecucion) FROM dq_ejecucion WHERE fase = 'POST_CORRECCION');
 
 -- E01. Usuario de pruebas y sus permisos (solo lectura sobre las bases originales)
-SELECT CURRENT_USER() AS usuario, table_schema AS esquema,
+SELECT grantee AS usuario, table_schema AS esquema,
        GROUP_CONCAT(privilege_type ORDER BY privilege_type SEPARATOR ', ') AS privilegios
 FROM information_schema.schema_privileges
 WHERE grantee LIKE '%analista_calidad%'
