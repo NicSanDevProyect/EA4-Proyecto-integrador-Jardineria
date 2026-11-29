@@ -19,6 +19,7 @@
 --                     valor corregido) en la capa de vistas corregidas.
 -- =====================================================================
 
+SET NAMES utf8mb4 COLLATE utf8mb4_spanish_ci;   -- colación común para comparar textos de las tres bases
 USE calidad_jardineria;
 
 DROP TABLE IF EXISTS dq_correccion;

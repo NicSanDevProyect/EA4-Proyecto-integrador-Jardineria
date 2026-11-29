@@ -15,6 +15,7 @@
 -- hacen únicamente en calidad_jardineria.
 -- =====================================================================
 
+SET NAMES utf8mb4 COLLATE utf8mb4_spanish_ci;   -- colación común para comparar textos de las tres bases
 USE calidad_jardineria;
 
 DROP PROCEDURE IF EXISTS sp_dq_huella;
