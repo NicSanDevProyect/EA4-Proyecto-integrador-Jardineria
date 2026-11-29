@@ -1,0 +1,21 @@
+Prueba de escritura con el usuario de calidad (2026-11-29 17:20:56)
+
+mysql> SELECT CURRENT_USER() AS usuario;
++----------------------------+
+| usuario                    |
++----------------------------+
+| analista_calidad@localhost |
++----------------------------+
+
+mysql> CREATE TABLE staging.prueba_escritura (x INT);
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'analista_calidad'@'localhost' for table 'prueba_escritura'
+
+mysql> INSERT INTO jardineria.oficina (Descripcion) VALUES ('X');
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'analista_calidad'@'localhost' for table 'oficina'
+
+mysql> UPDATE dm_jardineria.hechos_ventas SET cantidad = cantidad + 1;
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'analista_calidad'@'localhost' for table 'hechos_ventas'
+
+mysql> DELETE FROM staging.stg_pago;
+ERROR 1142 (42000) at line 1: DELETE command denied to user 'analista_calidad'@'localhost' for table 'stg_pago'
+
