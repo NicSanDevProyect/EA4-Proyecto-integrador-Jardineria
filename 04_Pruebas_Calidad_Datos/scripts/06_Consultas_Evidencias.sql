@@ -16,7 +16,7 @@ SELECT grantee AS usuario, table_schema AS esquema,
        GROUP_CONCAT(privilege_type ORDER BY privilege_type SEPARATOR ', ') AS privilegios
 FROM information_schema.schema_privileges
 WHERE grantee LIKE '%analista_calidad%'
-GROUP BY table_schema
+GROUP BY grantee, table_schema
 ORDER BY FIELD(table_schema, 'jardineria', 'staging', 'dm_jardineria', 'calidad_jardineria');
 
 -- E02. Catálogo de pruebas por dimensión y capa
