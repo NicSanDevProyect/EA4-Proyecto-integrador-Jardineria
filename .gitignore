@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------
+# EA4 - Proyecto integrador Jardinería
+# Archivos que NO se versionan
+# ---------------------------------------------------------------
+
+# Credenciales y archivos de conexión a MySQL (nunca al repositorio)
+*.cnf
+*.ini
+.env
+*.env
+credenciales*
+
+# Borradores de Word (en el repositorio solo se publican los PDF)
+*.docx
+~$*
+*.tmp
+
+# Archivos comprimidos (duplican el contenido de las carpetas)
+*.zip
+*.rar
+*.7z
+
+# Archivos temporales y del sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.log
+
+# Configuración local de editores
+.vscode/
+.idea/
