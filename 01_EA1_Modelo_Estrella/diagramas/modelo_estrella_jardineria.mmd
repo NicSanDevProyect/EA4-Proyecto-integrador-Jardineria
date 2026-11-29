@@ -1,0 +1,108 @@
+classDiagram
+    direction LR
+
+    dim_tiempo "1" -- "0..*" hechos_ventas : fecha del pedido (1 a 0..*)
+    dim_estado_pedido "1" -- "0..*" hechos_ventas : estado (1 a 0..*)
+    dim_producto "1" -- "0..*" hechos_ventas : producto vendido (1 a 0..*)
+    hechos_ventas "0..*" -- "1" dim_cliente : comprador (0..* a 1)
+    hechos_ventas "0..*" -- "1" dim_oficina : oficina (0..* a 1)
+    hechos_ventas "0..*" -- "1" dim_empleado : representante (0..* a 1)
+
+    class hechos_ventas {
+        <<Tabla de hechos>>
+        BIGINT id_venta PK
+        INT id_tiempo FK
+        INT id_producto FK
+        INT id_cliente FK
+        INT id_empleado FK
+        INT id_oficina FK
+        TINYINT id_estado FK
+        INT id_pedido DD
+        INT id_detalle_pedido_origen UK
+        INT cantidad
+        DECIMAL❨15,2❩ precio_unitario
+        DECIMAL❨15,2❩ importe_venta
+        DECIMAL❨15,2❩ costo_total
+        DECIMAL❨15,2❩ margen_bruto
+    }
+
+    class dim_tiempo {
+        <<Dimensión>>
+        INT id_tiempo PK
+        DATE fecha UK
+        SMALLINT anio
+        TINYINT semestre
+        TINYINT trimestre
+        TINYINT mes
+        VARCHAR❨15❩ nombre_mes
+        TINYINT dia
+        TINYINT dia_semana
+        VARCHAR❨15❩ nombre_dia
+        BOOLEAN es_fin_semana
+    }
+
+    class dim_producto {
+        <<Dimensión>>
+        INT id_producto PK
+        INT id_producto_origen UK
+        VARCHAR❨15❩ codigo_producto
+        VARCHAR❨70❩ nombre_producto
+        INT id_categoria_origen
+        VARCHAR❨50❩ nombre_categoria
+        VARCHAR❨255❩ descripcion_categoria
+        VARCHAR❨50❩ proveedor
+        VARCHAR❨25❩ dimensiones
+        DECIMAL❨15,2❩ precio_venta_lista
+        DECIMAL❨15,2❩ precio_proveedor
+    }
+
+    class dim_estado_pedido {
+        <<Dimensión>>
+        TINYINT id_estado PK
+        VARCHAR❨15❩ estado UK
+        BOOLEAN es_venta_efectiva
+    }
+
+    class dim_cliente {
+        <<Dimensión>>
+        INT id_cliente PK
+        INT id_cliente_origen UK
+        VARCHAR❨50❩ nombre_cliente
+        VARCHAR❨61❩ nombre_contacto
+        VARCHAR❨15❩ telefono
+        VARCHAR❨50❩ ciudad
+        VARCHAR❨50❩ region
+        VARCHAR❨50❩ pais
+        VARCHAR❨10❩ codigo_postal
+        DECIMAL❨15,2❩ limite_credito
+    }
+
+    class dim_empleado {
+        <<Dimensión>>
+        INT id_empleado PK
+        INT id_empleado_origen UK
+        VARCHAR❨152❩ nombre_completo
+        VARCHAR❨50❩ puesto
+        VARCHAR❨100❩ email
+        VARCHAR❨152❩ nombre_jefe
+    }
+
+    class dim_oficina {
+        <<Dimensión>>
+        INT id_oficina PK
+        INT id_oficina_origen UK
+        VARCHAR❨10❩ codigo_oficina
+        VARCHAR❨30❩ ciudad
+        VARCHAR❨50❩ pais
+        VARCHAR❨50❩ region
+        VARCHAR❨10❩ codigo_postal
+        VARCHAR❨20❩ telefono
+    }
+
+    style hechos_ventas fill:#FDE2C4,stroke:#C2410C,stroke-width:2px
+    style dim_tiempo fill:#DBEAFE,stroke:#1D4ED8
+    style dim_producto fill:#DBEAFE,stroke:#1D4ED8
+    style dim_estado_pedido fill:#DBEAFE,stroke:#1D4ED8
+    style dim_cliente fill:#DBEAFE,stroke:#1D4ED8
+    style dim_empleado fill:#DBEAFE,stroke:#1D4ED8
+    style dim_oficina fill:#DBEAFE,stroke:#1D4ED8

@@ -1,0 +1,110 @@
+classDiagram
+    direction LR
+
+    oficina "1" -- "1..*" empleado : agrupa (1 a 1..*)
+    empleado "0..1" -- "0..*" empleado : es jefe de (0..1 a 0..*)
+    empleado "0..1" -- "0..*" cliente : representa (0..1 a 0..*)
+    cliente "1" -- "0..*" pedido : realiza (1 a 0..*)
+    cliente "1" -- "0..*" pago : efectua (1 a 0..*)
+    pedido "1" -- "0..*" detalle_pedido : contiene (1 a 0..*)
+    producto "1" -- "0..*" detalle_pedido : aparece en (1 a 0..*)
+    Categoria_producto "1" -- "0..*" producto : clasifica (1 a 0..*)
+
+    class oficina {
+        INT ID_oficina PK
+        VARCHAR❨10❩ Descripcion
+        VARCHAR❨30❩ ciudad
+        VARCHAR❨50❩ pais
+        VARCHAR❨50❩ region
+        VARCHAR❨10❩ codigo_postal
+        VARCHAR❨20❩ telefono
+        VARCHAR❨50❩ linea_direccion1
+        VARCHAR❨50❩ linea_direccion2
+    }
+
+    class empleado {
+        INT ID_empleado PK
+        VARCHAR❨50❩ nombre
+        VARCHAR❨50❩ apellido1
+        VARCHAR❨50❩ apellido2
+        VARCHAR❨10❩ extension
+        VARCHAR❨100❩ email
+        INT ID_oficina FK
+        INT ID_jefe FK
+        VARCHAR❨50❩ puesto
+    }
+
+    class cliente {
+        INT ID_cliente PK
+        VARCHAR❨50❩ nombre_cliente
+        VARCHAR❨30❩ nombre_contacto
+        VARCHAR❨30❩ apellido_contacto
+        VARCHAR❨15❩ telefono
+        VARCHAR❨15❩ fax
+        VARCHAR❨50❩ linea_direccion1
+        VARCHAR❨50❩ linea_direccion2
+        VARCHAR❨50❩ ciudad
+        VARCHAR❨50❩ region
+        VARCHAR❨50❩ pais
+        VARCHAR❨10❩ codigo_postal
+        INT ID_empleado_rep_ventas FK
+        DECIMAL❨15,2❩ limite_credito
+    }
+
+    class pedido {
+        INT ID_pedido PK
+        DATE fecha_pedido
+        DATE fecha_esperada
+        DATE fecha_entrega
+        VARCHAR❨15❩ estado
+        TEXT comentarios
+        INT ID_cliente FK
+    }
+
+    class detalle_pedido {
+        INT ID_detalle_pedido PK
+        INT ID_pedido FK
+        INT ID_producto FK
+        INT cantidad
+        DECIMAL❨15,2❩ precio_unidad
+        SMALLINT numero_linea
+    }
+
+    class producto {
+        INT ID_producto PK
+        VARCHAR❨15❩ CodigoProducto
+        VARCHAR❨70❩ nombre
+        INT Categoria FK
+        VARCHAR❨25❩ dimensiones
+        VARCHAR❨50❩ proveedor
+        TEXT descripcion
+        SMALLINT cantidad_en_stock
+        DECIMAL❨15,2❩ precio_venta
+        DECIMAL❨15,2❩ precio_proveedor
+    }
+
+    class Categoria_producto {
+        INT Id_Categoria PK
+        VARCHAR❨50❩ Desc_Categoria
+        TEXT descripcion_texto
+        TEXT descripcion_html
+        VARCHAR❨256❩ imagen
+    }
+
+    class pago {
+        INT ID_pago PK
+        INT ID_cliente FK
+        VARCHAR❨40❩ forma_pago
+        VARCHAR❨50❩ id_transaccion
+        DATE fecha_pago
+        DECIMAL❨15,2❩ total
+    }
+
+    style pedido fill:#FDE2C4,stroke:#C2410C
+    style detalle_pedido fill:#FDE2C4,stroke:#C2410C
+    style producto fill:#DBEAFE,stroke:#1D4ED8
+    style Categoria_producto fill:#DBEAFE,stroke:#1D4ED8
+    style cliente fill:#DBEAFE,stroke:#1D4ED8
+    style empleado fill:#DBEAFE,stroke:#1D4ED8
+    style oficina fill:#DBEAFE,stroke:#1D4ED8
+    style pago fill:#E5E7EB,stroke:#6B7280
